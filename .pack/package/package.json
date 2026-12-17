@@ -1,0 +1,58 @@
+{
+  "name": "dsh-netguard",
+  "version": "0.1.6",
+  "description": "网络守护：持续探测 DSH 到 DeepSeek 的链路，故障时即时通知并自动止损（不再空耗 5 次重试），同时只读取证、生成中文诊断报告。把「2026-11-16 TRANSPORT 复盘」变成常驻守护。",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "workbench",
+    "network",
+    "transport",
+    "diagnostics",
+    "guard"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "src/host/probe.mjs",
+    "src/host/diagnostics.mjs",
+    "src/host/incident.mjs",
+    "src/host/guard.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-desktop-workbenches",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": "Local",
+  "scripts": {
+    "test": "node --test",
+    "doctor": "node src/host/cli.mjs doctor"
+  }
+}

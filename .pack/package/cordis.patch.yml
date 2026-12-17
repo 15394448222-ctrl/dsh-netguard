@@ -1,0 +1,8 @@
+# 网络守护（dsh-netguard）：单包单插件。
+#
+# 宿主端：周期探测 + 故障即时通知 + agent/request-error 前置拦截（止损，不再空耗重试）
+#          + 只读取证 + 诊断报告；客户端：左侧栏入口 + 状态面板。
+# 本插件只读网络状态，绝不连接/断开 VPN、不改路由/DNS/hosts（AGENTS.md 网络红线）。
+- insert:
+    - id: netguard
+      name: dsh-netguard
