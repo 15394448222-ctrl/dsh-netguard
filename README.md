@@ -87,4 +87,6 @@ research/                 DSH 插件 API 调研笔记与验证脚本
 - DSH core 0.2.2-rc.1（Desktop 0.14.0）
 - Node ≥ 22.19（使用 node:test、AbortSignal.any 等）
 
-MIT
+## 许可
+
+MIT（见 [LICENSE](LICENSE)）。
